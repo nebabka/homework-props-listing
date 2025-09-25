@@ -53,7 +53,6 @@ const getQuantityClassName = (quantity: number | undefined): string => {
 };
 
 const Listing: React.FC<ListingProps> = ({ items }) => {
-  console.log('Items received in Listing.tsx:', items);
   return (
     <div className="item-list">
       {items.map((item) => {
