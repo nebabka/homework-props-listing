@@ -1,20 +1,5 @@
-interface MainImage {
-  url_570xN: string;
-}
-
-interface Product {
-  listing_id: number;
-  url: string;
-  MainImage: MainImage;
-  title: string;
-  currency_code: string;
-  price: string;
-  quantity: number;
-}
-
-interface ListingProps {
-  items: Product[];
-}
+import React from 'react';
+import type { Product } from "./models";
 
 const formatPrice = (price: string | number | undefined, currencyCode: string): string => {
   if (price === undefined || price === null) {
@@ -51,6 +36,10 @@ const getQuantityClassName = (quantity: number | undefined): string => {
   }
   return 'level-high';
 };
+
+interface ListingProps {
+  items: Product[];
+}
 
 const Listing: React.FC<ListingProps> = ({ items }) => {
   return (
